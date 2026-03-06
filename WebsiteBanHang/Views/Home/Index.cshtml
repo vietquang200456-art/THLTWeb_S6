@@ -1,0 +1,86 @@
+﻿@model IEnumerable<WebsiteBanHang.Models.Product>
+
+@{
+    ViewData["Title"] = "Trang Chủ - Quản Lý Sản Phẩm";
+}
+
+<div class="bg-light p-5 rounded-lg m-3 shadow-sm text-center">
+    <h1 class="display-4 fw-bold text-primary">Website Quản Lý Bán Hang</h1>
+    <p class="lead text-muted">Chào mừng bạn trở lại! Bạn có thể quản lý, cập nhật và theo dõi sản phẩm một cách dễ dàng.</p>
+    <hr class="my-4">
+    <div class="d-flex justify-content-center gap-3">
+        <a class="btn btn-primary btn-lg shadow" asp-controller="Product" asp-action="Add">
+            <i class="bi bi-plus-circle"></i> Thêm Sản Phẩm Mới
+        </a>
+        <a class="btn btn-outline-secondary btn-lg shadow-sm" asp-controller="Product" asp-action="Index">
+            <i class="bi bi-list-ul"></i> Xem Toàn Bộ Danh Sách
+        </a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold"><i class="bi bi-box-seam"></i> Sản Phẩm Nổi Bật</h2>
+        <span class="badge bg-info text-dark">Tổng số: @(Model?.Count() ?? 0) sản phẩm</span>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning text-center shadow-sm">
+            <i class="bi bi-exclamation-triangle"></i> Chưa có dữ liệu sản phẩm để hiển thị. 
+            Vui lòng kiểm tra lại <strong>HomeController</strong> hoặc thêm sản phẩm mới.
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            @foreach (var product in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm product-card">
+                        <img src="https://via.placeholder.com/300x200?text=@product.Name" class="card-img-top rounded-top" alt="@product.Name">
+                        
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">@product.Name</h5>
+                            <p class="card-text text-muted text-truncate">@product.Description</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-danger fw-bold mb-0">$@product.Price</span>
+                                <span class="badge bg-secondary">ID: @product.Id</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-0 d-flex justify-content-between pb-3">
+                            <a asp-controller="Product" asp-action="Display" asp-route-id="@product.Id" class="btn btn-sm btn-outline-primary shadow-sm">
+                                <i class="bi bi-eye"></i> Xem
+                            </a>
+                            <a asp-controller="Product" asp-action="Update" asp-route-id="@product.Id" class="btn btn-sm btn-outline-warning shadow-sm">
+                                <i class="bi bi-pencil-square"></i> Sửa
+                            </a>
+                            <a asp-controller="Product" asp-action="Delete" asp-route-id="@product.Id" class="btn btn-sm btn-outline-danger shadow-sm">
+                                <i class="bi bi-trash"></i> Xóa
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    /* Một chút hiệu ứng CSS để giao diện thêm sinh động */
+    .product-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+    .btn-lg {
+        border-radius: 50px;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
